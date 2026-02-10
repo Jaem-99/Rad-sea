@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Red Sea Airlines</title>
+    <style>
+        body {
+            background-color: #E6E6FA; /* موف فاتح مثل الصفحة الرئيسية */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .login-box {
+            background: rgba(245,245,245,0.9);
+            padding: 30px;
+            width: 350px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input[type=text], input[type=password] {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        input[type=submit] {
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            background-color: #4B0082;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Red Sea Airlines</h1>
+    <div class="login-box">
+        <!-- صورة البروفايل -->
+        <img src="profile.jpeg" alt="Profile" class="profile-img">
+
+        <h2>Login</h2>
+        <form onsubmit="return loginAnyUser()">
+            <input type="text" id="username" placeholder="Username" required><br>
+            <input type="text" id="email" placeholder="Email" required><br>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+
+    <script>
+        function loginAnyUser() {
+            // أي اسم مستخدم وأي بريد إلكتروني مقبول
+            let username = document.getElementById("username").value;
+            let email = document.getElementById("email").value;
+
+            // يمكن إضافة تخزين الاسم في localStorage إذا تحبين
+            localStorage.setItem("username", username);
+            localStorage.setItem("email", email);
+
+            // الانتقال للصفحة الرئيسية
+            window.location.href = "index.html";
+            return false; // منع إعادة تحميل الصفحة
+        }
+    </script>
+
+</body>
+</html>
